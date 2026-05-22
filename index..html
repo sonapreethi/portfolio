@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sona Preethi V — UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b09;
+    --bg2: #141310;
+    --bg3: #1c1a16;
+    --text: #f0ece3;
+    --muted: #8a8478;
+    --accent: #d4854a;
+    --accent2: #e8c99a;
+    --border: rgba(240,236,227,0.08);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(12,11,9,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 8rem;
+    max-width: 100%;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.25s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent2);
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.4s forwards;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.55s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--accent);
+    color: #0c0b09;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(240,236,227,0.25);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -2rem;
+    bottom: 3rem;
+    font-family: var(--serif);
+    font-size: clamp(8rem, 18vw, 22rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(240,236,227,0.025);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.8s forwards;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+  .about-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .about-heading em { font-style: italic; color: var(--accent2); }
+  .about-body { font-size: 0.95rem; color: var(--muted); line-height: 1.9; }
+  .about-body p + p { margin-top: 1rem; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .stat-card {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--bg2); max-width: 100%; }
+  .skills-inner { max-width: 1200px; margin: 0 auto; padding: 7rem 4rem; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .skill-block {
+    background: var(--bg2);
+    padding: 2rem 1.8rem;
+    transition: background 0.2s;
+  }
+  .skill-block:hover { background: var(--bg3); }
+  .skill-cat {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .skill-tag {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text);
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    background: rgba(240,236,227,0.04);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* EXPERIENCE */
+  .exp-block {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 4rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-block:last-child { border-bottom: 1px solid var(--border); }
+  .exp-meta { }
+  .exp-date {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .exp-type {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(212,133,74,0.3);
+    display: inline-block;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .exp-duties {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .exp-duties li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-duties li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .project-thumb {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-thumb-racing {
+    background: linear-gradient(135deg, #1a0a00 0%, #2d1200 40%, #0d0d0d 100%);
+    color: #d4854a;
+  }
+  .project-thumb-fashion {
+    background: linear-gradient(135deg, #0d0d12 0%, #1a1420 60%, #0d0d0d 100%);
+    color: #c8a8d4;
+  }
+  .project-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.012) 60px,
+      rgba(255,255,255,0.012) 61px
+    );
+  }
+  .project-thumb-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 1rem;
+    line-height: 1.1;
+  }
+  .project-thumb-sub {
+    display: block;
+    font-size: 0.7rem;
+    font-family: var(--sans);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    opacity: 0.5;
+  }
+  .project-body { padding: 1.8rem; }
+  .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .project-tag {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+  .project-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .project-arrow {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .project-card:hover .project-arrow {
+    background: var(--accent);
+    color: #0c0b09;
+    border-color: var(--accent);
+  }
+
+  /* EDUCATION */
+  .edu-grid { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+  .edu-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 3rem;
+    align-items: baseline;
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .edu-row:last-child { border-bottom: 1px solid var(--border); }
+  .edu-year { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+  .edu-degree { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; color: var(--text); }
+  .edu-school { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    max-width: 100%;
+  }
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7rem 4rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .contact-heading em { font-style: italic; color: var(--accent2); }
+  .contact-sub { font-size: 0.9rem; color: var(--muted); margin-top: 1.2rem; max-width: 380px; line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--bg);
+  }
+  .contact-item:hover { border-color: var(--accent); background: rgba(212,133,74,0.04); }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(212,133,74,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-info-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+  }
+  .contact-info-val {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text);
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 100%;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    background: var(--bg);
+  }
+  footer span em { font-style: italic; color: var(--accent2); font-family: var(--serif); }
+
+  /* DIVIDER heading */
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .section-heading em { font-style: italic; color: var(--accent2); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid, .exp-block, .edu-row, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-inner { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+    .hero-scroll { left: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sona <span>Preethi</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">Design</div>
+  <p class="hero-eyebrow">UI/UX Designer · Chennai, India</p>
+  <h1 class="hero-name">Sona<br><em>Preethi V.</em></h1>
+  <p class="hero-tagline">Crafting user-friendly experiences where clarity meets aesthetics — from wireframe to final pixel.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="section-label">About me</p>
+      <h2 class="about-heading">Where craft<br>meets <em>curiosity</em></h2>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Industry Internship</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">BCA</div>
+          <div class="stat-label">Degree in Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Years of Study</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay: 0.15s;">
+      <div class="about-body">
+        <p>I'm a UI/UX designer pursuing my BCA at S.D.N.B Vaishnav College for Women, Chennai, with a deep passion for designing experiences that are both beautiful and effortlessly intuitive.</p>
+        <p>My work spans game UI design, mobile app experiences, and design systems — with a particular love for the intersection of visual storytelling and functional usability.</p>
+        <p>I recently completed an internship at <strong style="color: var(--text); font-weight: 500;">Zenosphere</strong>, where I designed UI screens, menus, and prototypes for gaming interfaces — building real-world skills in Figma-based workflows, visual consistency, and user-centred thinking.</p>
+        <p>I'm fluent in English and Tamil, and I believe good design speaks every language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <p class="section-label reveal">Skills</p>
+    <h2 class="section-heading reveal"><em>Tools</em> &amp; capabilities</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-block">
+        <div class="skill-cat">Design tools</div>
+        <div class="skill-list">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">FigJam</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">Affinity</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">UX process</div>
+        <div class="skill-list">
+          <span class="skill-tag">Wireframing</span>
+          <span class="skill-tag">Prototyping</span>
+          <span class="skill-tag">User flows</span>
+          <span class="skill-tag">Mockups</span>
+          <span class="skill-tag">UX Research</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Front-end literacy</div>
+        <div class="skill-list">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Design principles</div>
+        <div class="skill-list">
+          <span class="skill-tag">Color theory</span>
+          <span class="skill-tag">Typography</span>
+          <span class="skill-tag">Visual hierarchy</span>
+          <span class="skill-tag">Component design</span>
+          <span class="skill-tag">Responsive design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Experience</p>
+  <h2 class="section-heading reveal">Where I've <em>worked</em></h2>
+  <div style="margin-top: 1rem;">
+    <div class="exp-block reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Apr 2026 – May 2026</div>
+        <div class="exp-company">Zenosphere</div>
+        <div class="exp-type">Remote · Internship</div>
+      </div>
+      <div>
+        <div class="exp-role">UI/UX Designer</div>
+        <ul class="exp-duties">
+          <li>Designed user-friendly UI screens, menus, buttons, and game layouts for interactive products</li>
+          <li>Created wireframes, prototypes, and mockups using Figma across multiple game design workflows</li>
+          <li>Improved player experience by focusing on usability and interactive design principles</li>
+          <li>Researched gaming UI/UX trends and design inspirations to inform visual direction</li>
+          <li>Maintained consistent visual style, typography, and color systems across deliverables</li>
+          <li>Assisted in building responsive, visually engaging game interfaces</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="border-top: 1px solid var(--border);">
+  <p class="section-label reveal">Projects</p>
+  <h2 class="section-heading reveal">Selected <em>work</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-thumb project-thumb-racing">
+        <div class="project-thumb-overlay"></div>
+        <div class="project-thumb-text">
+          Hot Wheels
+          <span class="project-thumb-sub">Unleashed</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="project-tag">Game UI</span>
+          <span class="project-tag">Case Study</span>
+          <span class="project-tag">Figma</span>
+        </div>
+        <div class="project-title">Hotwheels Unleashed — UI/UX Redesign</div>
+        <p class="project-desc">Recreated the racing game UI inspired by Hot Wheels Unleashed. Designed high-fidelity wireframes, custom menus, dashboards, and arcade-style visual elements applying color theory and gaming UI principles for an immersive experience.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay: 0.1s;">
+      <div class="project-thumb project-thumb-fashion">
+        <div class="project-thumb-overlay"></div>
+        <div class="project-thumb-text">
+          Pristaine
+          <span class="project-thumb-sub" style="color: #c8a8d4;">Paris</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="project-tag">Mobile App</span>
+          <span class="project-tag">UX Research</span>
+          <span class="project-tag">E-commerce</span>
+        </div>
+        <div class="project-title">Pristaine Paris — Mobile Shopping App</div>
+        <p class="project-desc">End-to-end mobile shopping app design from research to final UI. Created user flows, wireframes, and high-fidelity screens covering Home, Product Details, Orders, Address, and full Payment flow with a clean, elegant aesthetic.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="border-top: 1px solid var(--border);">
+  <p class="section-label reveal">Education</p>
+  <h2 class="section-heading reveal">Academic <em>journey</em></h2>
+  <div class="edu-grid">
+    <div class="edu-row reveal">
+      <div class="edu-year">2023 – 2026</div>
+      <div>
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">S.D.N.B Vaishnav College for Women, Chromepet, Chennai</div>
+      </div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year">2022 – 2023</div>
+      <div>
+        <div class="edu-degree">Higher Secondary (XII)</div>
+        <div class="edu-school">Annai Velankanni Matriculation Higher Secondary School, Pammal, Chennai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Contact</p>
+      <h2 class="contact-heading">Let's create<br>something <em>great</em></h2>
+      <p class="contact-sub">I'm open to internships, freelance projects, and full-time design roles. If you have something interesting in mind, I'd love to hear from you.</p>
+    </div>
+    <div class="contact-links reveal" style="transition-delay: 0.1s;">
+      <a href="mailto:sonapreethi4@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <span class="contact-info-label">Email</span>
+          <span class="contact-info-val">sonapreethi4@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+917418968683" class="contact-item">
+        <div class="contact-icon">✆</div>
+        <div>
+          <span class="contact-info-label">Phone</span>
+          <span class="contact-info-val">+91 74189 68683</span>
+        </div>
+      </a>
+      <a href="#" class="contact-item">
+        <div class="contact-icon" style="font-size: 1rem;">⊞</div>
+        <div>
+          <span class="contact-info-label">Location</span>
+          <span class="contact-info-val">Pallavaram, Chennai — 600 043</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 <em>Sona Preethi V.</em> — UI/UX Designer</span>
+  <span>Chennai, India</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
